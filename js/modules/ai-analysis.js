@@ -19,7 +19,8 @@ function aiStoreSettings(){const o={...aiSettings,profiles:{}};for(const [p,x] o
 function aiGetKey(p=aiSettings.provider){const v=aiProfile(p);return sessionStorage.getItem(aiSessionKey(p))||(v.remember?v.apiKey:'')||''}
 function aiSetMode(){aiSettings.mode=$('aiMode').value;aiStoreSettings();render()}
 function aiSetProvider(){aiSettings.provider=$('aiProvider').value;aiStoreSettings();render()}
-function aiSaveConnection(){const p=aiSettings.provider,prior=aiProfile(p);const model=($('aiModel')?.value||'').trim();const url=($('aiApiUrl')?.value||'').trim();if(!/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,120}$/.test(model))return alert('请填写有效的模型名称');if(!/^https:\/\/[^\s/?#]+(?:\/[^\s?#]*)?$/.test(url))return alert('API 地址需要是完整的 HTTPS URL');if(p!=='custom'&&url!==AI_PROVIDERS[p].url&&!confirm('你修改了服务商默认的 API 地址。请确认这个域名可信，避免泄漏密钥。'))return;
+function aiSaveConnection(){const p=aiSettings.provider,prior=aiProfile(p);const model=($('aiModel')?.value||'').trim();const url=($('aiApiUrl')?.value||'').trim();if(!/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,120}$/.test(model))return alert('请填写有效的模型名称');if(!/^https:\/\/[^\s#]+$/.test(url))return alert('API 地址需要是完整的 HTTPS URL（可包含 ?sharecode= 等查询参数）');
+if(p!=='custom'&&url!==AI_PROVIDERS[p].url&&!confirm('你修改了服务商默认的 API 地址。请确认这个域名可信，避免泄漏密钥。'))return;
  const key=$('aiDirectKey')?.value.trim()||'',remember=!!$('aiRemember')?.checked;
  if(remember&&!confirm('该服务商的 API Key 将以明文保存在当前浏览器 localStorage，可被同源脚本/恶意扩展读取。确认保存吗？'))return;
  if(key)sessionStorage.setItem(aiSessionKey(p),key);
