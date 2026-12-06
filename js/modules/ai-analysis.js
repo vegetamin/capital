@@ -19,16 +19,17 @@ function aiStoreSettings(){const o={...aiSettings,profiles:{}};for(const [p,x] o
 function aiGetKey(p=aiSettings.provider){const v=aiProfile(p);return sessionStorage.getItem(aiSessionKey(p))||(v.remember?v.apiKey:'')||''}
 function aiSetMode(){aiSettings.mode=$('aiMode').value;aiStoreSettings();render()}
 function aiSetProvider(){aiSettings.provider=$('aiProvider').value;aiStoreSettings();render()}
-function aiSaveConnection(){const p=aiSettings.provider,prior=aiProfile(p);const model=($('aiModel')?.value||'').trim();const url=($('aiApiUrl')?.value||'').trim();if(!/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,120}$/.test(model))return alert('请填写有效的模型名称');if(!/^https:\/\/[^\s#]+$/.test(url))return alert('API 地址需要是完整的 HTTPS URL（可包含 ?sharecode= 等查询参数）');
-if(p!=='custom'&&url!==AI_PROVIDERS[p].url&&!confirm('你修改了服务商默认的 API 地址。请确认这个域名可信，避免泄漏密钥。'))return;
+function aiToast(m){let e=document.getElementById('aiToast');if(!e){e=document.createElement('div');e.id='aiToast';e.style.cssText='position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:99999;max-width:82vw;padding:12px 20px;background:#1b4332;color:#fff;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.3);font-size:14px;line-height:1.6';document.body.appendChild(e)}e.textContent=m;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>{e.style.display='none'},7000)}
+function aiSaveConnection(){const p=aiSettings.provider,prior=aiProfile(p);const model=($('aiModel')?.value||'').trim();const url=($('aiApiUrl')?.value||'').trim();if(!/^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,120}$/.test(model))return aiToast('请填写有效的模型名称');if(!/^https:\/\/[^\s#]+$/.test(url))return aiToast('API 地址需要是完整的 HTTPS URL（可包含 ?sharecode= 等查询参数）');
+if(p!=='custom'&&url!==AI_PROVIDERS[p].url)aiToast('你修改了服务商默认地址，请确认域名可信');
  const key=$('aiDirectKey')?.value.trim()||'',remember=!!$('aiRemember')?.checked;
- if(remember&&!confirm('该服务商的 API Key 将以明文保存在当前浏览器 localStorage，可被同源脚本/恶意扩展读取。确认保存吗？'))return;
+ if(remember)aiToast('注意：密钥将以明文保存在当前浏览器 localStorage');
  if(key)sessionStorage.setItem(aiSessionKey(p),key);
  if(!remember)sessionStorage.removeItem('alice_os2_ai_persisted_'+p);
- aiSettings.profiles[p]={...prior,model,url,remember,apiKey:remember?(key||aiGetKey(p)):''};aiStoreSettings();alert('已保存 '+AI_PROVIDERS[p].label+' 设置；'+(remember?'密钥保存在本机浏览器':'密钥仅本次浏览器会话保存'));render()}
-function aiClearKey(){const p=aiSettings.provider,profile=aiProfile(p);sessionStorage.removeItem(aiSessionKey(p));aiSettings.profiles[p]={...profile,apiKey:'',remember:false};aiStoreSettings();render();alert('已清除此服务商的 API Key')}
+ aiSettings.profiles[p]={...prior,model,url,remember,apiKey:remember?(key||aiGetKey(p)):''};aiStoreSettings();aiToast('已保存 '+AI_PROVIDERS[p].label+' 设置；'+(remember?'密钥保存在本机浏览器':'密钥仅本次浏览器会话保存'));render()}
+function aiClearKey(){const p=aiSettings.provider,profile=aiProfile(p);sessionStorage.removeItem(aiSessionKey(p));aiSettings.profiles[p]={...profile,apiKey:'',remember:false};aiStoreSettings();render();aiToast('已清除此服务商的 API Key')}
 async function aiProviderFetch(messages,maxTokens=6000){const p=aiSettings.provider,profile=aiProfile(p),key=aiGetKey(p);if(!key)throw Error('请先填写并保存 '+AI_PROVIDERS[p].label+' 的 API Key');const url=profile.url;if(!/^https:\/\//.test(url))throw Error('请先配置 HTTPS API 地址');const body={model:profile.model,messages,max_tokens:maxTokens};const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify(body),signal:AbortSignal.timeout(90000)});let data;try{data=await response.json()}catch{throw Error('API 返回了非 JSON 内容 (HTTP '+response.status+')')}if(!response.ok)throw Error(data.error?.message||data.message||'HTTP '+response.status);const content=data.choices?.[0]?.message?.content;if(typeof content!=='string'||!content.trim())throw Error('服务商没有返回文字内容，请确认模型支持 Chat Completions');return {text:content,finishReason:data.choices?.[0]?.finish_reason||'unknown'}}
-async function aiTestConnection(){try{const result=await aiProviderFetch([{role:'user',content:'仅回复 OK'}],20);alert('连接成功：'+AI_PROVIDERS[aiSettings.provider].label+' / '+aiProfile().model+'。返回：'+result.text.slice(0,80)+'。本次测试可能产生费用。')}catch(e){alert('连接失败：'+e.message+'。若浏览器报告 CORS/Failed to fetch，请改用安全代理。')}}
+async function aiTestConnection(){try{const result=await aiProviderFetch([{role:'user',content:'仅回复 OK'}],20);aiToast('连接成功：'+AI_PROVIDERS[aiSettings.provider].label+' / '+aiProfile().model+'。返回：'+result.text.slice(0,80)+'。')}catch(e){aiToast('连接失败：'+e.message)}}
 
 const aiRound=n=>Math.round((Number(n)||0)/100*100)/100;
 const aiM=()=>today().slice(0,7);
