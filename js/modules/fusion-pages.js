@@ -11,10 +11,24 @@ function fusionTabs(prefix,items,active){
     return '<button type="button" data-v="'+it[0]+'" class="'+(it[0]===active?'active':'')+'" onclick="fusionSwitch(\''+prefix+'\',\''+it[0]+'\',['+items.map(function(x){return '\''+x[0]+'\''}).join(',')+'])">'+it[1]+'</button>';
   }).join('')+'</div>';
 }
+function fusionChatSuggestions(kind){
+  var list=kind==='consumption'
+    ? [['为什么这个分类占比上升？','为什么这个消费大类占比上升？请用同一年份的逐月数据解释，并指出数据不足。'],['下个月怎么安排？','按当前消费结构和现金底线，下个月消费上限和新增资金投入应该怎么安排？给具体金额。']]
+    : [['为什么买这两个？','为什么本期清单是这两个标的？请结合当前配置差距和现金边界解释，金额标注测算。'],['先不买会怎样？','如果这一批暂不执行，主要风险和机会成本是什么？不要编造摘要外数据。']];
+  return '<div class="fusion-chat-suggestions">'+list.map(function(x){return '<button type="button" onclick="fusionChatAsk(\''+kind+'\',\''+x[1]+'\')">'+x[0]+'</button>'}).join('')+'</div>';
+}
 function fusionAIUI(kind,title,desc,btnLabel){
-  return '<section class="card fusion-ai-card"><div class="fusion-ai-head"><div><span class="caps">AI 解读 · 仅汇总口径</span><h2>'+title+'</h2><p>'+desc+'</p></div><button class="primary" onclick="fusionAI(\''+kind+'\',this)">'+btnLabel+'</button></div>'+
-    '<div id="fusionAIStatus-'+kind+'" class="fusion-ai-status">尚未分析。点击按钮，将本地汇总摘要发送给已配置的模型网关。</div>'+
-    '<div id="fusionAIResult-'+kind+'"></div>'+
+  var hasChat=(typeof fusionChatMarkup==='function')&&(typeof fusionChatHasMessages==='function')&&fusionChatHasMessages(kind);
+  var chat=(typeof fusionChatMarkup==='function')?fusionChatMarkup(kind):'';
+  return '<section class="card fusion-ai-card"><div class="fusion-ai-head"><div><span class="caps">AI 解读 · 可追问 · 仅汇总口径</span><h2>'+title+'</h2><p>'+desc+'</p></div><button class="primary" onclick="fusionAI(\''+kind+'\',this)">'+btnLabel+'</button></div>'+
+    '<div id="fusionAIStatus-'+kind+'" class="fusion-ai-status">尚未分析。点击按钮，将本地汇总摘要发送给已配置的模型网关；生成后可继续追问。</div>'+
+    '<div id="fusionAIResult-'+kind+'">'+chat+'</div>'+
+    '<div id="fusionChatComposer-'+kind+'" class="fusion-chat-composer '+(hasChat?'':'hidden')+'">'+
+      fusionChatSuggestions(kind)+
+      '<textarea id="fusionChatInput-'+kind+'" rows="3" maxlength="12000" placeholder="请先生成解读，再追问" oninput="fusionChatDraft(\''+kind+'\',this)" onkeydown="if(event.key===\'Enter\'&&!event.shiftKey){event.preventDefault();fusionChatSend(\''+kind+'\',this)}"></textarea>'+
+      '<div class="fusion-chat-actions"><button type="button" onclick="fusionChatReset(\''+kind+'\')">清空对话</button><button type="button" class="primary" onclick="fusionChatSend(\''+kind+'\',this)">发送追问</button></div>'+
+      '<p class="small">Enter 发送，Shift+Enter 换行（Ctrl+Enter 也可发送）。追问复用同一份汇总摘要，不重新读取账本流水。</p>'+
+    '</div>'+
     '<p class="small">只发送账户与流水的汇总摘要及本地测算，不含账本逐笔流水、商户与备注；不改变长期目标配置，不自动下单。买入金额为测算口径，由你确认后自行执行。</p></section>';
 }
 // 消费分类圆环：复用首页 assetDonut，颜色与首页同源
