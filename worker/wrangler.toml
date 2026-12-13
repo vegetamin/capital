@@ -1,0 +1,14 @@
+name = "alice-os-market-worker"
+main = "market-worker.js"
+compatibility_date = "2026-12-13"
+
+# 先创建 KV: npx wrangler kv namespace create MARKET_KV
+# 把返回的 id 填到下方
+[[kv_namespaces]]
+binding = "MARKET_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+ALLOWED_ORIGIN = "https://vegetamin.github.io"
+# 可不填，默认固定为带 sharecode 的完整地址:
+# GATEWAY_URL = "https://planning-model-gateway.app.workbuddy.host/v1/chat/completions?sharecode=SHBD2ZHFA2"
