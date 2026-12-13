@@ -92,8 +92,8 @@
       const p=freshPrice?freshPrice.p:anyPrice?anyPrice.p:null;
       let units='待核';
       if(perBatch>0&&p){
-        const lots=Math.floor(perBatch*100/(p*100)); // 金额(分)*100/(单价×10000)=份；按100份/手取整
-        const shares=lots*100;
+        // perBatch 与 p 同为“分”：perBatch/p = 可买份数；ETF 按 100 份/手取整
+        const shares=Math.floor(Math.floor(perBatch/p)/100)*100;
         units=shares>0?String(shares):'不足1手';
       }
       return {
