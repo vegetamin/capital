@@ -12,21 +12,21 @@
       "id": "global",
       "label": "国际与宏观",
       "covered": true,
-      "observation_count": 2,
+      "observation_count": 4,
       "freshness": 100
     },
     {
       "id": "industry",
       "label": "行业景气",
       "covered": true,
-      "observation_count": 1,
+      "observation_count": 3,
       "freshness": 100
     },
     {
       "id": "equity",
       "label": "股票市场",
       "covered": true,
-      "observation_count": 1,
+      "observation_count": 3,
       "freshness": 100
     },
     {
@@ -40,7 +40,7 @@
       "id": "futures",
       "label": "期货与商品",
       "covered": true,
-      "observation_count": 1,
+      "observation_count": 2,
       "freshness": 100
     },
     {
@@ -85,6 +85,38 @@
       "freshness_threshold_hours": 1488
     },
     {
+      "id": "global-core-cpi-yoy",
+      "group": "global",
+      "label": "核心 CPI 同比",
+      "value": 0.8,
+      "unit": "%",
+      "change": null,
+      "signal": 0,
+      "cadence": "monthly",
+      "observedAt": "2026-11-30T00:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "国家统计局",
+      "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
+      "note": "2026年11月核心CPI同比 +0.8%。与总体CPI分开列示，用来观察剔除食品和能源后的价格变化。signal 恒0，非买卖信号。",
+      "freshness_threshold_hours": 1488
+    },
+    {
+      "id": "global-social-financing-yoy",
+      "group": "global",
+      "label": "社融存量同比",
+      "value": 7.8,
+      "unit": "%",
+      "change": null,
+      "signal": 0,
+      "cadence": "monthly",
+      "observedAt": "2026-11-30T00:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "中国人民银行",
+      "sourceUrl": "https://www.pbc.gov.cn/",
+      "note": "2026年11月末社会融资规模存量405.6万亿元，同比 +7.8%。与M2并列观察信用扩张。signal 恒0，非买卖信号。",
+      "freshness_threshold_hours": 1488
+    },
+    {
       "id": "industry-pmi-cn",
       "group": "industry",
       "label": "中国制造业 PMI",
@@ -101,6 +133,38 @@
       "freshness_threshold_hours": 1488
     },
     {
+      "id": "industry-production-index-cn",
+      "group": "industry",
+      "label": "制造业生产指数",
+      "value": 50.5,
+      "unit": "%",
+      "change": null,
+      "signal": 0,
+      "cadence": "monthly",
+      "observedAt": "2026-11-30T00:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "国家统计局 / 中国物流与采购联合会",
+      "sourceUrl": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202611/t20261130_1965955.html",
+      "note": "2026年11月制造业生产指数50.5%，处于扩张区间；仅说明生产端景气，不单独构成投资信号。",
+      "freshness_threshold_hours": 1488
+    },
+    {
+      "id": "industry-new-orders-index-cn",
+      "group": "industry",
+      "label": "制造业新订单指数",
+      "value": 49.4,
+      "unit": "%",
+      "change": null,
+      "signal": 0,
+      "cadence": "monthly",
+      "observedAt": "2026-11-30T00:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "国家统计局 / 中国物流与采购联合会",
+      "sourceUrl": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202611/t20261130_1965955.html",
+      "note": "2026年11月制造业新订单指数49.4%，需求端仍低于临界点；与生产指数配合阅读。",
+      "freshness_threshold_hours": 1488
+    },
+    {
       "id": "equity-hs300-pe-pct10y",
       "group": "equity",
       "label": "沪深300 PE-TTM 10年分位",
@@ -114,6 +178,38 @@
       "source": "A股行情指标表（第三方聚合，权威一手源与窗口口径待核）",
       "sourceUrl": "https://www.csindex.com.cn/",
       "note": "2026-12-11 沪深300 PE-TTM 13.43、10年分位 64.96%、5年分位 73.10%（第三方聚合口径，权威一手源待核，标注待核不当精确事实）。signal 恒0，非买卖信号。",
+      "freshness_threshold_hours": 240
+    },
+    {
+      "id": "equity-hs300-pe-ttm",
+      "group": "equity",
+      "label": "沪深300 PE-TTM",
+      "value": 13.43,
+      "unit": "倍",
+      "change": null,
+      "signal": 0,
+      "cadence": "weekly",
+      "observedAt": "2026-12-11T00:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "A股行情指标表（第三方聚合，权威一手源与窗口口径待核）",
+      "sourceUrl": "https://www.csindex.com.cn/",
+      "note": "2026-12-11 沪深300 PE-TTM 13.43倍。第三方聚合口径，执行前仍需核对权威来源。",
+      "freshness_threshold_hours": 240
+    },
+    {
+      "id": "equity-hs300-pe-pct5y",
+      "group": "equity",
+      "label": "沪深300 PE-TTM 5年分位",
+      "value": 73.1,
+      "unit": "%",
+      "change": null,
+      "signal": 0,
+      "cadence": "weekly",
+      "observedAt": "2026-12-11T00:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "A股行情指标表（第三方聚合，权威一手源与窗口口径待核）",
+      "sourceUrl": "https://www.csindex.com.cn/",
+      "note": "2026-12-11 沪深300 PE-TTM 5年分位73.10%。与10年分位并列展示，避免只看一个窗口。",
       "freshness_threshold_hours": 240
     },
     {
@@ -146,6 +242,22 @@
       "source": "上海黄金交易所 / 交通银行贵金属牌价",
       "sourceUrl": "https://bankcomm.cn/BankCommSite/zonghang/cn/gjspj/gjs_detail.html",
       "note": "2026-12-13 为周日，上金所休市；Au99.99 收盘 797.00 元/克，较前结算价 789.99 上涨 7.01 元（+0.89%）。周末价为最近收盘，不代表实时报价。signal 恒0，非买卖信号。",
+      "freshness_threshold_hours": 72
+    },
+    {
+      "id": "futures-gold-au9999-change",
+      "group": "futures",
+      "label": "Au99.99 最近一日涨跌",
+      "value": 0.89,
+      "unit": "%",
+      "change": 7.01,
+      "signal": 0,
+      "cadence": "daily",
+      "observedAt": "2026-12-13T10:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "上海黄金交易所 / 交通银行贵金属牌价",
+      "sourceUrl": "https://bankcomm.cn/BankCommSite/zonghang/cn/gjspj/gjs_detail.html",
+      "note": "最近收盘较前结算价上涨7.01元，涨幅约0.89%。周末为最近收盘，不代表实时报价。",
       "freshness_threshold_hours": 72
     },
     {
