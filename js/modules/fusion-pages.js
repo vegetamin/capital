@@ -43,11 +43,11 @@ function marketAllocation(){
 function cashFlow(){
   var active=fusionTabMemory.cf||'consumption';
   var month=(typeof filterMonth!=='undefined'&&filterMonth)?filterMonth:today().slice(0,7);
-  var items=[['consumption','消费分析'],['ledger','现金流记录']];
-  var both=items.map(function(x){return x[0]});
-  return '<section class="card fusion-intro"><span class="caps">合并视图</span><h2>现金流记录 · 消费分析</h2><p>记账与消费解读合为一处：可录入流水，也可按分类结构查看占比与趋势。已入账支出不含内部转账与投资本金。</p></section>'+
+  var items=[['consumption','消费分析'],['ledger','现金流记录'],['annual','年度统计']];
+  return '<section class="card fusion-intro"><span class="caps">合并视图</span><h2>现金流记录 · 消费分析</h2><p>记账、消费解读与年度统计合为一处：可录入流水、查看分类占比，也可按钱迹方式做年度收支统计。已入账支出不含内部转账与投资本金。</p></section>'+
     fusionTabs('cf',items,active)+
     '<div id="fusion-cf-consumption" class="'+(active==='consumption'?'':'hidden')+'">'+consumptionDonutMarkup(month)+consumption()+'</div>'+
     '<div id="fusion-cf-ledger" class="'+(active==='ledger'?'':'hidden')+'">'+ledger()+'</div>'+
+    '<div id="fusion-cf-annual" class="'+(active==='annual'?'':'hidden')+'">'+(typeof annualStatsMarkup==='function'?annualStatsMarkup():'<section class="card empty">年度统计模块未加载</section>')+'</div>'+
     fusionAIUI('consumption','AI 消费结构解读','基于消费分类汇总与近12个月趋势，给出结构解读与可优化方向。','生成消费解读');
 }
