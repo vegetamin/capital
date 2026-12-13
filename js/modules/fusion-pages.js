@@ -49,5 +49,5 @@ function cashFlow(){
     '<div id="fusion-cf-consumption" class="'+(active==='consumption'?'':'hidden')+'">'+consumptionDonutMarkup(month)+consumption()+'</div>'+
     '<div id="fusion-cf-ledger" class="'+(active==='ledger'?'':'hidden')+'">'+ledger()+'</div>'+
     '<div id="fusion-cf-annual" class="'+(active==='annual'?'':'hidden')+'">'+(typeof annualStatsMarkup==='function'?annualStatsMarkup():'<section class="card empty">年度统计模块未加载</section>')+'</div>'+
-    fusionAIUI('consumption','AI 消费与投资建议','基于逐月消费大类占比与你的真实持仓测算，给出消费约束建议和本期可执行的买入金额。','生成消费与投资建议');
+    fusionAIUI('consumption','AI 消费与投资建议','按年份拆开消费大类与逐月占比，并结合你的真实持仓测算，给出消费约束建议和本期可执行的买入金额；不同年份不会合并。','生成消费与投资建议');
 }
