@@ -371,3 +371,20 @@ body.alice-materials-open[data-route="ai"] .alice-materials-panel{display:flex;f
 .fusion-chat-messages{margin-top:10px;max-height:520px}
 .fusion-chat-messages .alice-chat-body{font-size:13px;line-height:1.75}
 .fusion-chat-user-text{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* 市场页：用直白语言标明系统测算、市场参与和 AI 复核状态 */
+.market-plain-note{margin:0;padding:11px 16px;border:1px solid #dce4d7;border-radius:11px;background:#fff;color:#60705f;font-size:12px;text-align:center}
+.alice-ticket td .alice-ticket-why{max-width:360px;white-space:normal;line-height:1.45;color:#587269}
+.alice-ticket-basis{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 13px}
+.alice-ticket-basis span{padding:4px 8px;border-radius:999px;background:#edf2ef;color:#5c6f68;font-size:11px}
+.alice-ticket-basis span.is-ready{background:#e4f1e8;color:#27684a}
+.alice-ticket-ai{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;margin-top:14px;padding:14px;border:1px solid #dce8e1;border-radius:11px;background:#f8fbf9}
+.alice-ticket-ai>div>b{color:#294a40}
+.alice-ticket-ai>div>p{margin:3px 0;font-size:12px}
+.alice-ticket-ai>button{align-self:start}
+.alice-ticket-ai>#aliceTicketAIResult{grid-column:1/-1}
+.alice-ticket-ai-answer{padding-top:10px;border-top:1px solid #e1ebe5}
+.alice-ticket-ai-answer .ai-output{max-height:none}
+.alice-ticket-ai-stale,.alice-ticket-ai-error{color:var(--bad)}
+.alice-ticket-ai small{display:block;margin-top:8px;color:#7a8f8b}
+@media(max-width:700px){.alice-ticket-ai{grid-template-columns:1fr}.alice-ticket-ai>button{width:100%}}
