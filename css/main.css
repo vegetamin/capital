@@ -359,3 +359,15 @@ body.alice-materials-open[data-route="ai"] .alice-materials-panel{display:flex;f
 .annual-empty{max-width:560px;margin:0 auto;text-align:center;padding:36px 20px}
 .annual-empty h2{margin:6px 0}
 @media(max-width:710px){.annual-cat-body{grid-template-columns:1fr}.annual-cat-visual{max-width:200px;margin:0 auto}.annual-bars{height:190px}.annual-bar-col>span{font-size:10px}}
+
+/* === 融合页 AI 追问对话 === */
+.fusion-ai-placeholder{color:var(--muted);font-size:12px;padding:8px 0}
+.fusion-chat-composer{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.fusion-chat-composer.hidden{display:none}
+.fusion-chat-composer textarea{width:100%;resize:vertical;min-height:78px;max-height:240px}
+.fusion-chat-suggestions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.fusion-chat-suggestions button{font-size:12px;padding:6px 10px}
+.fusion-chat-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.fusion-chat-messages{margin-top:10px;max-height:520px}
+.fusion-chat-messages .alice-chat-body{font-size:13px;line-height:1.75}
+.fusion-chat-user-text{white-space:pre-wrap;overflow-wrap:anywhere}
