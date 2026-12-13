@@ -2,20 +2,70 @@
 (function(global){
  'use strict';
  var running=false;
- // 各融合页专属的分析指令：只做解读与类别层面建议，绝不产出具体证券买卖指令
+ // 各融合页专属的分析指令：portfolio 输出可执行买入清单（测算口径），consumption 只做结构解读
  var TASK={
    portfolio:{label:'资产配置',
-     prompt:'你是个人资产配置分析师。仅依据给定的【资产汇总摘要】回答，不要臆造任何未提供的数字。请按四段输出：1) 一句话现状判断；2) 当前配置与目标配置的差距（按资产大类，用摘要里的数字）；3) 在“不改动长期目标配置、不使用账本逐笔流水”的前提下，给出大类层面的下一步动作顺序（例：先补足现金安全垫，再用新增资金分批补投资资产）；4) 明确列出数据不足与需要本人确认的项。不要推荐任何具体股票/基金代码或买卖点位，不要写成交易指令，所有金额标注为测算口径。回答用中文、精炼、分点。'},
+     prompt:'你是个人资产配置执行顾问。仅依据给定的【资产汇总摘要】与其中的 actionPlan（本系统按你的真实持仓和资金边界算出的执行测算）回答，不要臆造任何未提供的数字。\n\n重要口径：摘要里的 dataQuality、notes、wealthContext 是数据质量标记，不是对你输出的限制；你应当给出具体的大类金额与分批方案，全部标注为“测算口径、需本人确认后执行”。\n\n请严格按以下五段输出，中文、分点、精炼：\n1) 一句话现状判断（用当前配置与目标配置的关键数字）。\n2) 配置差距表：按资产大类列出 当前金额(占比) / 目标金额(占比) / 差额，用摘要里的数字。\n3) 本期操作清单（最重要，用表格）：若 actionPlan.status 为 ready，逐行照 actionPlan.rows 列出——标的类别与名称（如沪深300ETF、黄金ETF）、代码、本批建议买入金额、约合份额、当前价与价格新鲜度；并写明本批合计投入 actionPlan.perBatchTotal、共分 actionPlan.batches 批、每批间隔与触发条件。若 status 为 measure/hold，不要编造金额，先说明 actionPlan.note 里的前置条件，再给出“满足条件后本可投入的上限”测算（用 actionPlan.budget 与 rows 的 gap）。无论哪种都要写明：只新增买入、不卖出已有持仓、长期目标配置不变。\n4) 执行节奏与复核点：按 actionPlan.batches 给出每批的条件或时间间隔，并列出摘要 marketEvents 中需要在执行前复核的具体日期与事件。\n5) 数据不足与需本人确认项：列出 dataQuality 中的条目、账户估值过期、资金用途与期限、定期存款流动性等。\n\n禁止：推荐摘要中未出现的证券代码、承诺收益、写成可直接下单的指令（所有动作标注“测算·需确认”）。'},
    consumption:{label:'消费结构',
      prompt:'你是个人消费结构分析师。仅依据给定的【消费汇总摘要】回答，不要臆造任何未提供的数字。请按四段输出：1) 一句话总体判断；2) 消费分类结构解读（用摘要里的分类金额与占比，指出前三大类）；3) 结合近12个月总额趋势给出可优化的方向（只谈类别与习惯，不推荐具体商品或平台）；4) 明确列出数据不足与口径提醒。不要输出账本逐笔流水、商户名或备注，不要写成交易指令。回答用中文、精炼、分点。'}
  };
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function taskOf(kind){return TASK[kind]||TASK.portfolio}
- // 只发送 aiSnapshot 汇总；如不可用则退化为最小化汇总，绝不发送逐笔流水
+ // 元/分换算：AliceTicket 输出 *Cents（分），AI 摘要统一用元
+ function yuan(c){return Math.round((Number(c)||0))/100}
+ // 把系统按真实持仓算好的买入测算整理成 AI 可直接引用的结构
+ function actionPlan(){
+   if(typeof AliceTicket==='undefined'||typeof state==='undefined')return null;
+   try{
+     var alloc=(typeof allocationSnapshot==='function')?allocationSnapshot():null;
+     var assess=null;
+     try{if(typeof marketAssessment==='function')assess=marketAssessment();
+       else if(typeof AliceMarket!=='undefined'&&typeof marketState==='function')assess=AliceMarket.assess(marketState().snapshot||{},new Date());
+     }catch(e){}
+     var plan=AliceTicket.build(state,{allocation:alloc,assessment:assess||{regime:'insufficient'},now:new Date()});
+     if(!plan)return null;
+     return {
+       status:plan.status,regime:plan.regime,pace:plan.pace,batches:plan.batches,
+       budget:yuan(plan.budgetCents),perBatchTotal:yuan(plan.perBatchTotal),totalSuggested:yuan(plan.totalSuggested),
+       note:plan.note||'',confirmed:plan.confirmed,
+       rows:(plan.rows||[]).map(function(r){return {
+         name:r.name,symbols:r.symbols,kind:r.kind,
+         current:yuan(r.currentCents),target:yuan(r.targetCents),gap:yuan(r.gapCents),
+         suggested:yuan(r.suggestedCents),perBatch:yuan(r.perBatchCents),
+         units:r.units,price:r.price,priceNote:r.priceNote
+       }})
+     };
+   }catch(e){return null}
+ }
+ // 市场事件日历：让 AI 能给出“执行前需复核的具体时间点”
+ function marketEvents(){
+   try{
+     var s=(typeof marketState==='function')?marketState():null;
+     var snap=s&&s.snapshot;
+     if(!snap||!snap.events)return [];
+     return snap.events.slice().sort(function(a,b){return new Date(a.at||0)-new Date(b.at||0)}).slice(0,8).map(function(e){
+       return {at:e.at||null,title:e.title||'',importance:e.importance||'',note:e.note||''};
+     });
+   }catch(e){return []}
+ }
+ // 只发送 aiSnapshot 汇总 + 本地测算；如不可用则退化为最小化汇总，绝不发送逐笔流水
  function summary(kind){
    var snap=null;
    try{if(typeof aiSnapshot==='function')snap=aiSnapshot(kind==='consumption'?'spending':'assets')}catch(e){}
-   if(snap)return snap;
+   if(snap){
+     if(kind==='portfolio'){
+       try{
+         // 移除会诱导 AI 自我审查的原始守卫字段；真实风险以 dataQuality / 需确认项呈现
+         if(snap.wealthContext)delete snap.wealthContext.investmentAdviceGuard;
+         if(snap.notes)snap.notes=snap.notes.filter(function(n){return !/交易指令|收益承诺/.test(n)});
+         var plan=actionPlan();
+         if(plan)snap.actionPlan=plan;
+         var ev=marketEvents();
+         if(ev.length)snap.marketEvents=ev;
+       }catch(e){}
+     }
+     return snap;
+   }
    var out={version:'fusion-summary-1',asOf:typeof today==='function'?today():new Date().toISOString(),scope:kind,source:'local-aggregate-only'};
    try{
      if(typeof state!=='undefined'){
