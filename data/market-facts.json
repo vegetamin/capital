@@ -1,12 +1,12 @@
 {
   "schema": "ALICE-MARKET-2",
   "version": "ALICE-MARKET-1",
-  "updated_at": "2026-12-13T07:56:56.613Z",
-  "asOf": "2026-12-13T07:56:56.613Z",
-  "fetchedAt": "2026-12-13T07:56:56.613Z",
-  "coverage": 75,
+  "updated_at": "2026-12-13T13:35:00.000Z",
+  "asOf": "2026-12-13T13:35:00.000Z",
+  "fetchedAt": "2026-12-13T13:35:00.000Z",
+  "coverage": 100,
   "freshness": 100,
-  "note": "首期静态快照：四项指标均为联网核验的当期权威数据，观测时间见各条 observedAt。过期后前端按 cadence 自动判 stale 并回退证据不足，不编造、不用旧值冒充当前。行业景气无可靠当期值，留空回退。",
+  "note": "第二期快照：补齐行业景气（11月制造业PMI 49.4%）、期货与商品（上金所Au99.99 797元/克）与未来关键事件；全部为公开权威来源，过期后按 cadence 自动判 stale，不编造、不用旧值冒充当前。",
   "cards": [
     {
       "id": "global",
@@ -18,9 +18,9 @@
     {
       "id": "industry",
       "label": "行业景气",
-      "covered": false,
-      "observation_count": 0,
-      "freshness": 0
+      "covered": true,
+      "observation_count": 1,
+      "freshness": 100
     },
     {
       "id": "equity",
@@ -32,6 +32,20 @@
     {
       "id": "bond",
       "label": "债券与利率",
+      "covered": true,
+      "observation_count": 1,
+      "freshness": 100
+    },
+    {
+      "id": "futures",
+      "label": "期货与商品",
+      "covered": true,
+      "observation_count": 1,
+      "freshness": 100
+    },
+    {
+      "id": "events",
+      "label": "事件与态势",
       "covered": true,
       "observation_count": 1,
       "freshness": 100
@@ -48,7 +62,7 @@
       "signal": 0,
       "cadence": "monthly",
       "observedAt": "2026-11-30T00:00:00Z",
-      "fetchedAt": "2026-12-13T07:56:56.613Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
       "source": "国家统计局",
       "sourceUrl": "https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html",
       "note": "2026年11月 CPI 同比 +0.6%，涨幅较上月回落0.1个百分点；核心CPI同比 +0.8%；1—11月平均 +0.9%。数据于2026-12-09发布。signal 恒0，非买卖信号。",
@@ -64,10 +78,26 @@
       "signal": 0,
       "cadence": "monthly",
       "observedAt": "2026-11-30T00:00:00Z",
-      "fetchedAt": "2026-12-13T07:56:56.613Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
       "source": "中国人民银行",
       "sourceUrl": "https://www.pbc.gov.cn/",
       "note": "2026年11月末 M2 余额311.96万亿元、同比 +7.1%（较10月持平）；社融存量405.6万亿元、同比 +7.8%。央行2026-12-13发布11月金融统计数据。signal 恒0，非买卖信号。",
+      "freshness_threshold_hours": 1488
+    },
+    {
+      "id": "industry-pmi-cn",
+      "group": "industry",
+      "label": "中国制造业 PMI",
+      "value": 49.4,
+      "unit": "%",
+      "change": 0.1,
+      "signal": 0,
+      "cadence": "monthly",
+      "observedAt": "2026-11-30T00:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "国家统计局 / 中国物流与采购联合会",
+      "sourceUrl": "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202611/t20261130_1965955.html",
+      "note": "2026年11月制造业 PMI 49.4%，较上月上升 0.1 个百分点，仍低于 50 临界点；生产指数 50.5%、新订单指数 49.4%，景气略有回升但未转扩张。signal 恒0，非买卖信号。",
       "freshness_threshold_hours": 1488
     },
     {
@@ -80,7 +110,7 @@
       "signal": 0,
       "cadence": "weekly",
       "observedAt": "2026-12-11T00:00:00Z",
-      "fetchedAt": "2026-12-13T07:56:56.613Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
       "source": "A股行情指标表（第三方聚合，权威一手源与窗口口径待核）",
       "sourceUrl": "https://www.csindex.com.cn/",
       "note": "2026-12-11 沪深300 PE-TTM 13.43、10年分位 64.96%、5年分位 73.10%（第三方聚合口径，权威一手源待核，标注待核不当精确事实）。signal 恒0，非买卖信号。",
@@ -96,13 +126,78 @@
       "signal": 0,
       "cadence": "daily",
       "observedAt": "2026-12-11T03:30:00Z",
-      "fetchedAt": "2026-12-13T07:56:56.613Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
       "source": "中国货币网 · SDDS 利率数据",
       "sourceUrl": "https://www.chinamoney.com.cn/chinese/sddsint",
       "note": "2026-12-11 中国货币网 SDDS 10年期国债收益率 1.5158%（11:30 实时收益率均值曲线）；国际金融要情12-11收盘1.518%，交叉一致。signal 恒0，非买卖信号。",
       "freshness_threshold_hours": 72
+    },
+    {
+      "id": "futures-gold-au9999",
+      "group": "futures",
+      "label": "上金所 Au99.99",
+      "value": 797.0,
+      "unit": "元/克",
+      "change": 7.01,
+      "signal": 0,
+      "cadence": "daily",
+      "observedAt": "2026-12-13T10:00:00Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "上海黄金交易所 / 交通银行贵金属牌价",
+      "sourceUrl": "https://bankcomm.cn/BankCommSite/zonghang/cn/gjspj/gjs_detail.html",
+      "note": "2026-12-13 为周日，上金所休市；Au99.99 收盘 797.00 元/克，较前结算价 789.99 上涨 7.01 元（+0.89%）。周末价为最近收盘，不代表实时报价。signal 恒0，非买卖信号。",
+      "freshness_threshold_hours": 72
+    },
+    {
+      "id": "events-upcoming-7d",
+      "group": "events",
+      "label": "未来关键事件",
+      "value": 4,
+      "unit": "项",
+      "change": null,
+      "signal": 0,
+      "cadence": "event",
+      "observedAt": "2026-12-13T13:35:00.000Z",
+      "fetchedAt": "2026-12-13T13:35:00.000Z",
+      "source": "各央行与统计机构公开日程",
+      "sourceUrl": "https://www.federalreserve.gov/newsevents/calendar.htm",
+      "note": "已登记 4 项待复核事件：12-17 欧央行/英央行、12-18 日央行、12-21 中国 LPR、2027-01-27 FOMC；日期以机构官网为准。signal 恒0，非买卖信号。",
+      "freshness_threshold_hours": 720
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "id": "ecb-boe-2026-12-17",
+      "title": "欧洲央行 / 英国央行利率决议",
+      "at": "2026-12-17T12:00:00.000Z",
+      "importance": "medium",
+      "source": "各央行公开日程",
+      "note": "伦敦时间 12:00 英国央行、法兰克福时间 14:15 欧洲央行；影响美元与全球流动性预期，执行前复核。"
+    },
+    {
+      "id": "boj-2026-12-18",
+      "title": "日本央行利率决议",
+      "at": "2026-12-18T00:00:00.000Z",
+      "importance": "medium",
+      "source": "日本银行公开日程",
+      "note": "关注日元与套息交易变化对权益与黄金的溢出，不改变长期配置。"
+    },
+    {
+      "id": "cn-lpr-2026-12-21",
+      "title": "中国 LPR 报价",
+      "at": "2026-12-21T01:30:00.000Z",
+      "importance": "high",
+      "source": "全国银行间同业拆借中心",
+      "note": "北京时间 09:30 公布 1 年期与 5 年期以上 LPR；影响地产与融资成本预期。"
+    },
+    {
+      "id": "fomc-2027-01-27",
+      "title": "美联储 FOMC 利率决议",
+      "at": "2027-01-27T19:00:00.000Z",
+      "importance": "high",
+      "source": "Federal Reserve",
+      "note": "美东时间 14:00 公布决议与经济预测；当前目标区间 4.00%-4.25%，下次会议为 2027-01-27。"
+    }
+  ],
   "errors": []
 }
