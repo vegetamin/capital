@@ -304,3 +304,15 @@ body.alice-materials-open[data-route="ai"] .alice-materials-panel{display:flex;f
 .alice-ticket-buy{color:#B98128;font-weight:700}
 .alice-ticket-foot{margin:12px 0 0;color:#6b7f7b;font-size:12px;line-height:1.6}
 .alice-ticket-note{color:#536b68;font-size:13px;line-height:1.6}
+/* === 融合页：配置与市场 / 现金流与消费 === */
+.fusion-intro{margin-bottom:14px}.fusion-intro h2{margin:4px 0 6px}.fusion-tabs{margin-bottom:16px}
+.fusion-ai-card{margin-top:16px;border-color:#bcd6c6}.fusion-ai-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.fusion-ai-head h2{margin:4px 0 6px}.fusion-ai-status{color:var(--muted);font-size:12px;margin:12px 0;padding:9px 12px;background:#f7faf8;border-radius:8px}
+.fusion-ai-status.error{color:var(--bad);background:#fdf3f2}.fusion-ai-answer{border-top:1px solid var(--line);padding-top:8px}
+.fusion-ai-answer h1,.fusion-ai-answer h2,.fusion-ai-answer h3{font-size:15px;margin:10px 0 5px}.fusion-ai-answer p{margin:6px 0}.fusion-ai-loading{color:var(--muted);padding:14px 0}
+.fusion-donut-card{margin-bottom:14px}.fusion-donut-head h2{margin:4px 0 6px}.fusion-donut-body{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:center}
+.fusion-donut-visual{max-width:320px}.fusion-donut-legend{display:grid;gap:6px}.fusion-legend-row{display:flex;align-items:center;gap:9px;font-size:13px}
+.fusion-legend-row i{width:11px;height:11px;border-radius:3px;background:var(--asset-color);flex:0 0 auto}
+.fusion-legend-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fusion-legend-row b{color:var(--fg)}
+.fusion-legend-row small{color:var(--muted);min-width:74px;text-align:right}
+@media(max-width:710px){.fusion-donut-body{grid-template-columns:1fr}}
