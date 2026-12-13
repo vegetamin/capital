@@ -90,11 +90,13 @@
       const freshPrice=(x.prices||[]).find(p=>p.fresh);
       const anyPrice=(x.prices||[])[0];
       const p=freshPrice?freshPrice.p:anyPrice?anyPrice.p:null;
-      let units='待核';
+      let units='按下单价换算';
+      let priceNote='金额已测算·份额按下单价换算';
       if(perBatch>0&&p){
         // perBatch 与 p 同为“分”：perBatch/p = 可买份数；ETF 按 100 份/手取整
         const shares=Math.floor(Math.floor(perBatch/p)/100)*100;
         units=shares>0?String(shares):'不足1手';
+        priceNote=freshPrice?'按最近价测算·下单前复核':'按持仓估值价测算·下单前复核';
       }
       return {
         id:x.cls.id,name:x.cls.name,kind:x.cls.kind,
@@ -103,8 +105,12 @@
         suggestedCents:actionable?suggested:0,
         perBatchCents:actionable?perBatch:0,
         price:p,
-        priceNote:p?(freshPrice?'价格新鲜':'价格可能过期·份额待核'):'无最新价·份额待核',
-        units
+        priceNote:priceNote,
+        amountLocked:true,
+        units,
+        gapShare:gapSum?Math.round(x.gapCents/gapSum*100):0,
+        marketFactor:Math.round(factor*100),
+        reason:'这类资产占当前配置缺口的 '+(gapSum?Math.round(x.gapCents/gapSum*100):0)+'%；当前市场判断为“'+pace.label+'”，因此先按 '+Math.round(factor*100)+'% 的节奏折算，再拆成 '+batches+' 批。'
       };
     });
     const totalSuggested=rows.reduce((n,r)=>n+r.suggestedCents,0);
@@ -123,7 +129,10 @@
       regime,pace:pace.label,tone:pace.tone,batches,
       budgetCents,perBatchTotal,totalSuggested,
       rows,note,
-      confirmed,investTarget,investNow
+      amountLocked:true,
+      amountNote:'本批金额已经按账户缺口、现金边界和市场节奏确定；份额按最近估值价或下单实时价换算，不因价格未知而否定金额。',
+      confirmed,investTarget,investNow,
+      decisionBasis:{holdings:true,cashBoundary:true,market:true,ai:false,marketRegime:regime,marketPace:pace.label}
     };
   }
   return {build,CLASSIFY,PACE,classify,holdingValue};
