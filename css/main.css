@@ -316,3 +316,46 @@ body.alice-materials-open[data-route="ai"] .alice-materials-panel{display:flex;f
 .fusion-legend-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fusion-legend-row b{color:var(--fg)}
 .fusion-legend-row small{color:var(--muted);min-width:74px;text-align:right}
 @media(max-width:710px){.fusion-donut-body{grid-template-columns:1fr}}
+
+/* === 钱迹式年度统计 === */
+.annual-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.annual-head h2{margin:4px 0 6px}
+.annual-switch{display:flex;align-items:center;gap:8px}
+.annual-switch button{padding:6px 12px;font-size:18px;line-height:1}
+.annual-switch select{width:auto;min-width:110px;padding:7px 10px}
+.annual-kpis{margin-bottom:14px}
+.annual-trend{margin-bottom:14px}
+.annual-trend-head h2{margin:4px 0 4px}
+.annual-bars{display:flex;gap:6px;align-items:flex-end;height:230px;padding:12px 2px 0;border-bottom:1px solid var(--line);margin-top:14px}
+.annual-bar-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.annual-bar-pair{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
+.annual-bar-pair i{width:38%;max-width:16px;min-height:0;border-radius:3px 3px 0 0;display:block}
+.annual-bar-expense{background:#C86E5D}
+.annual-bar-income{background:#356B72}
+.annual-bar-col>span{font-size:11px;color:var(--muted);white-space:nowrap}
+.annual-legend-key{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.annual-legend-key span{display:flex;align-items:center;gap:6px}
+.annual-legend-key i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.annual-legend-key .k-expense{background:#C86E5D}
+.annual-legend-key .k-income{background:#356B72}
+.annual-cats{align-items:stretch}
+.annual-cat-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
+.annual-cat-head h3{margin:0}
+.annual-cat-body{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:center}
+.annual-cat-visual{max-width:190px}
+.annual-cat-legend{display:grid;gap:4px;max-height:260px;overflow:auto}
+.annual-legend-row{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 7px;border:1px solid transparent;background:none;border-radius:8px}
+.annual-legend-row:hover{background:var(--soft);border-color:var(--line)}
+.annual-legend-row i{width:11px;height:11px;border-radius:3px;background:var(--asset-color);flex:0 0 auto}
+.annual-legend-row span{flex:1;min-width:0;display:grid;gap:1px}
+.annual-legend-row b{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.annual-legend-row small{color:var(--muted);font-size:11px}
+.annual-legend-row em{font-size:11px;color:var(--brand);font-style:normal;opacity:0;white-space:nowrap}
+.annual-legend-row:hover em{opacity:1}
+.annual-drill-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.annual-drill-head h2{margin:0}
+.annual-drill-trend{padding:6px 0 14px}
+.annual-foot{margin-top:12px}
+.annual-empty{max-width:560px;margin:0 auto;text-align:center;padding:36px 20px}
+.annual-empty h2{margin:6px 0}
+@media(max-width:710px){.annual-cat-body{grid-template-columns:1fr}.annual-cat-visual{max-width:200px;margin:0 auto}.annual-bars{height:190px}.annual-bar-col>span{font-size:10px}}
