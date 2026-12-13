@@ -20,7 +20,7 @@ function fusionChatSuggestions(kind){
 function fusionAIUI(kind,title,desc,btnLabel){
   var hasChat=(typeof fusionChatMarkup==='function')&&(typeof fusionChatHasMessages==='function')&&fusionChatHasMessages(kind);
   var chat=(typeof fusionChatMarkup==='function')?fusionChatMarkup(kind):'';
-  return '<section class="card fusion-ai-card"><div class="fusion-ai-head"><div><span class="caps">AI 解读 · 可追问 · 仅汇总口径</span><h2>'+title+'</h2><p>'+desc+'</p></div><button class="primary" onclick="fusionAI(\''+kind+'\',this)">'+btnLabel+'</button></div>'+
+  return '<section class="card fusion-ai-card"><div class="fusion-ai-head"><div><span class="caps">AI 复核</span><h2>'+title+'</h2><p>'+desc+'</p></div><button class="primary" onclick="fusionAI(\''+kind+'\',this)">'+btnLabel+'</button></div>'+
     '<div id="fusionAIStatus-'+kind+'" class="fusion-ai-status">尚未分析。点击按钮，将本地汇总摘要发送给已配置的模型网关；生成后可继续追问。</div>'+
     '<div id="fusionAIResult-'+kind+'">'+chat+'</div>'+
     '<div id="fusionChatComposer-'+kind+'" class="fusion-chat-composer '+(hasChat?'':'hidden')+'">'+
@@ -48,11 +48,11 @@ function marketAllocation(){
   var active=fusionTabMemory.ma||'allocation';
   var items=[['allocation','配置建议'],['market','市场态势']];
   var both=items.map(function(x){return x[0]});
-  return '<section class="card fusion-intro"><span class="caps">合并视图</span><h2>配置建议 · 市场态势</h2><p>两个页面已合为一处：先看配置边界与行动顺序，再看支撑执行节奏的市场证据。长期目标配置不因此改变。</p></section>'+
+  return '<section class="card fusion-intro"><span class="caps">配置与市场</span><h2>先看缺口，再决定现在怎么做</h2><p>账户决定要补什么，市场决定分几批和何时复核。AI 可以解释原因，但不会替你改金额或下单。</p></section>'+
     fusionTabs('ma',items,active)+
     '<div id="fusion-ma-allocation" class="'+(active==='allocation'?'':'hidden')+'">'+allocation()+'</div>'+
     '<div id="fusion-ma-market" class="'+(active==='market'?'':'hidden')+'">'+market()+'</div>'+
-    fusionAIUI('portfolio','AI 资产配置解读','基于账户汇总、目标配置与市场证据，给出大类层面的下一步动作与需确认项。','生成配置解读');
+    fusionAIUI('portfolio','AI 再检查一遍','结合账户缺口、市场指标和近期事件，解释为什么是这些资产、为什么是现在。','让 AI 复核');
 }
 function cashFlow(){
   var active=fusionTabMemory.cf||'consumption';
