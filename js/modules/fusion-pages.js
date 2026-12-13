@@ -15,7 +15,7 @@ function fusionAIUI(kind,title,desc,btnLabel){
   return '<section class="card fusion-ai-card"><div class="fusion-ai-head"><div><span class="caps">AI 解读 · 仅汇总口径</span><h2>'+title+'</h2><p>'+desc+'</p></div><button class="primary" onclick="fusionAI(\''+kind+'\',this)">'+btnLabel+'</button></div>'+
     '<div id="fusionAIStatus-'+kind+'" class="fusion-ai-status">尚未分析。点击按钮，将本地汇总摘要发送给已配置的模型网关。</div>'+
     '<div id="fusionAIResult-'+kind+'"></div>'+
-    '<p class="small">只发送账户与流水的汇总摘要，不含账本逐笔流水、商户与备注；不改变长期目标配置，不生成买卖指令。结果仅供参考，由你确认后执行。</p></section>';
+    '<p class="small">只发送账户与流水的汇总摘要及本地测算，不含账本逐笔流水、商户与备注；不改变长期目标配置，不自动下单。买入金额为测算口径，由你确认后自行执行。</p></section>';
 }
 // 消费分类圆环：复用首页 assetDonut，颜色与首页同源
 function consumptionDonutMarkup(month){
