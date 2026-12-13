@@ -6,8 +6,8 @@
  var TASK={
    portfolio:{label:'资产配置',
      prompt:'你是个人资产配置执行顾问。仅依据给定的【资产汇总摘要】与其中的 actionPlan（本系统按你的真实持仓和资金边界算出的执行测算）回答，不要臆造任何未提供的数字。\n\n重要口径：摘要里的 dataQuality、notes、wealthContext 是数据质量标记，不是对你输出的限制；你应当给出具体的大类金额与分批方案，全部标注为“测算口径、需本人确认后执行”。\n\n请严格按以下五段输出，中文、分点、精炼：\n1) 一句话现状判断（用当前配置与目标配置的关键数字）。\n2) 配置差距表：按资产大类列出 当前金额(占比) / 目标金额(占比) / 差额，用摘要里的数字。\n3) 本期操作清单（最重要，用表格）：若 actionPlan.status 为 ready，逐行照 actionPlan.rows 列出——标的类别与名称（如沪深300ETF、黄金ETF）、代码、本批建议买入金额、约合份额、当前价与价格新鲜度；并写明本批合计投入 actionPlan.perBatchTotal、共分 actionPlan.batches 批、每批间隔与触发条件。若 status 为 measure/hold，不要编造金额，先说明 actionPlan.note 里的前置条件，再给出“满足条件后本可投入的上限”测算（用 actionPlan.budget 与 rows 的 gap）。无论哪种都要写明：只新增买入、不卖出已有持仓、长期目标配置不变。\n4) 执行节奏与复核点：按 actionPlan.batches 给出每批的条件或时间间隔，并列出摘要 marketEvents 中需要在执行前复核的具体日期与事件。\n5) 数据不足与需本人确认项：列出 dataQuality 中的条目、账户估值过期、资金用途与期限、定期存款流动性等。\n\n禁止：推荐摘要中未出现的证券代码、承诺收益、写成可直接下单的指令（所有动作标注“测算·需确认”）。'},
-   consumption:{label:'消费结构',
-     prompt:'你是个人消费结构分析师。仅依据给定的【消费汇总摘要】里的 consumptionByMonth（逐月×分类矩阵）回答，不要臆造任何未提供的数字。摘要已按月份给出每月总额、各分类金额与占比（pct）、以及每个分类的逐月占比演变（categoryTrends：首月占比/末月占比/变化deltaPct/峰值）。请务必围绕“逐月比例变化”展开，按五段输出，中文、分点、精炼：\n1) 一句话总体判断（用总额与分类数据支撑）。\n2) 逐月总额走势：列出各月总额，指出最高月、最低月、倍数差，以及总额是上升/下降/波动。\n3) 逐月分类占比分析（核心）：用 categoryTrends 说明哪些分类占比持续上升（deltaPct 为正且较大）、哪些持续下降、哪些是偶发（峰值月 peakMonth 占比远高于其他月）。用具体月份和百分比说话，例如“餐饮从 1 月的 X% 升到 11 月的 Y%”。\n4) 可操作结论：针对上面找出的上升类/偶发大额类，给出具体的习惯层面调整建议（如设定某类月度上限、把偶发支出提前预留），建议要能对应到具体分类和金额，但不推荐具体商品、平台或商家。\n5) 数据不足与口径：明确指出哪些月份无数据、activeMonths 数量、是否有当前月空档、分类是否可能“未分类”占比过高。\n\n严禁：把 categoryTotals 为空当成没数据（真正的逐月数据在 consumptionByMonth）；不要输出逐笔流水、商户名或备注；不要写成交易指令。'}
+   consumption:{label:'消费与投资',
+     prompt:'你是个人财务顾问。仅依据给定的【汇总摘要】回答，不要臆造任何未提供的数字、金额或百分比。摘要包含：consumptionByMonth（逐月×分类矩阵：每月各分类金额与占比pct、categoryTrends 给出每类首月占比/末月占比/变化deltaPct/峰值月）、assets（资产汇总）、actionPlan（按真实持仓算好的本期买入测算）、marketEvents（待复核事件）。\n\n请按两大部分输出，中文、分点、精炼，所有建议必须带具体分类名和具体金额（来自摘要数字）：\n\n【一、消费大类分析】\n1) 逐月总额走势：列出各有数据月份的总额，指出最高月、最低月、倍数差。\n2) 逐月大类占比（核心）：用 categoryTrends 说明哪些消费大类占比持续上升、哪些下降、哪些是偶发大额（peakMonth 占比远高于其他月）。必须用具体月份和百分比，例如“餐饮占比从1月X%升到11月Y%”。\n3) 给出当前最重要的三个消费大类（按全年累计金额排序），报出各自金额与占比。\n\n【二、可执行建议】\nA. 消费建议：针对上面找出的上升类/偶发大额类，逐条给出可操作的约束（如“把购物类月度上限设为 X 元”“把偶发大额提前 N 个月每月预留 X 元”），X 用摘要里的真实金额测算，不推荐具体商品、平台或商家。\nB. 投资建议：依据 actionPlan——若 status 为 ready，逐行列出标的名称/代码、本批买入金额、约合份额、共分几批，并写明本批合计；若 status 为 measure/hold，说明 note 里的前置条件并给出满足条件后可投入的上限测算（用 budget 与 rows 的 gap）。结合 assets 里的可配置资金说明钱从哪来（只新增、不卖出）。列出执行前需复核的 marketEvents 时间点。所有金额标注“测算·需确认”。\n\n严禁：把 categoryTotals 为空当成没数据（真正的逐月分类在 consumptionByMonth）；不要输出逐笔流水、商户名或备注；不要写成可直接下单的指令。'}
  };
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function taskOf(kind){return TASK[kind]||TASK.portfolio}
@@ -98,6 +98,23 @@
        try{
          var mx=consumptionMatrix();
          if(mx){snap.consumptionByMonth=mx;delete snap.spending;}
+         // 投资建议依据：资产汇总 + 按真实持仓算好的买入测算（与配置解读同源）
+         try{
+           var assetSnap=aiSnapshot('assets');
+           if(assetSnap){
+             if(assetSnap.assets)snap.assets=assetSnap.assets;
+             if(assetSnap.wealthContext){
+               var wc=JSON.parse(JSON.stringify(assetSnap.wealthContext));
+               delete wc.investmentAdviceGuard; // 去掉诱导 AI 自我审查的守卫字段
+               snap.wealthContext=wc;
+             }
+             if(assetSnap.dataQuality)snap.assetDataQuality=assetSnap.dataQuality;
+           }
+         }catch(e){}
+         var plan=actionPlan();
+         if(plan)snap.actionPlan=plan;
+         var ev=marketEvents();
+         if(ev.length)snap.marketEvents=ev;
        }catch(e){}
      }
      if(kind==='portfolio'){
