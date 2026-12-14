@@ -1,18 +1,18 @@
 {
   "schema": "ALICE-MARKET-2",
   "version": "ALICE-MARKET-1",
-  "updated_at": "2026-12-13T13:35:00.000Z",
-  "asOf": "2026-12-13T13:35:00.000Z",
-  "fetchedAt": "2026-12-13T13:35:00.000Z",
-  "coverage": 100,
-  "freshness": 100,
-  "note": "第二期快照：补齐行业景气（11月制造业PMI 49.4%）、期货与商品（上金所Au99.99 797元/克）与未来关键事件；全部为公开权威来源，过期后按 cadence 自动判 stale，不编造、不用旧值冒充当前。",
+  "updated_at": "2026-12-14T12:31:08.347Z",
+  "asOf": "2026-12-14T12:31:08.347Z",
+  "fetchedAt": "2026-12-14T12:31:08.347Z",
+  "coverage": 83,
+  "freshness": 94,
+  "note": "自动更新快照：行情类（沪深300指数、黄金延期、汇率）每日抓取；宏观月报与估值分位保留权威发布值并按 cadence 到期判定。抓取失败项见 errors，绝不以旧值冒充当前。",
   "cards": [
     {
       "id": "global",
       "label": "国际与宏观",
       "covered": true,
-      "observation_count": 4,
+      "observation_count": 5,
       "freshness": 100
     },
     {
@@ -26,21 +26,21 @@
       "id": "equity",
       "label": "股票市场",
       "covered": true,
-      "observation_count": 3,
+      "observation_count": 4,
       "freshness": 100
     },
     {
       "id": "bond",
       "label": "债券与利率",
-      "covered": true,
+      "covered": false,
       "observation_count": 1,
-      "freshness": 100
+      "freshness": 0
     },
     {
       "id": "futures",
       "label": "期货与商品",
       "covered": true,
-      "observation_count": 2,
+      "observation_count": 3,
       "freshness": 100
     },
     {
@@ -232,7 +232,7 @@
       "id": "futures-gold-au9999",
       "group": "futures",
       "label": "上金所 Au99.99",
-      "value": 797.0,
+      "value": 797,
       "unit": "元/克",
       "change": 7.01,
       "signal": 0,
@@ -275,6 +275,54 @@
       "sourceUrl": "https://www.federalreserve.gov/newsevents/calendar.htm",
       "note": "已登记 4 项待复核事件：12-17 欧央行/英央行、12-18 日央行、12-21 中国 LPR、2027-01-27 FOMC；日期以机构官网为准。signal 恒0，非买卖信号。",
       "freshness_threshold_hours": 720
+    },
+    {
+      "id": "equity-hs300-index",
+      "group": "equity",
+      "label": "沪深300指数",
+      "unit": "点",
+      "signal": 0,
+      "cadence": "daily",
+      "source": "新浪财经",
+      "sourceUrl": "https://finance.sina.com.cn/",
+      "freshness_threshold_hours": 72,
+      "value": 3998.2548,
+      "change": 0.21,
+      "note": "沪深300指数 3998.25 点，日涨跌 0.21%。新浪财经公开行情，仅作市场事实，signal 恒0非买卖信号。",
+      "observedAt": "2026-12-14T12:31:08.347Z",
+      "fetchedAt": "2026-12-14T12:31:08.347Z"
+    },
+    {
+      "id": "futures-gold-autd",
+      "group": "futures",
+      "label": "黄金延期 Au(T+D)",
+      "unit": "元/克",
+      "signal": 0,
+      "cadence": "daily",
+      "source": "新浪财经 · 上海黄金交易所",
+      "sourceUrl": "https://finance.sina.com.cn/",
+      "freshness_threshold_hours": 72,
+      "value": 797,
+      "change": 1,
+      "note": "上金所黄金延期 Au(T+D) 797.00 元/克，较前收盘 +1%。新浪财经公开行情，非 Au99.99 现货但同为上金所人民币黄金口径；signal 恒0非买卖信号。",
+      "observedAt": "2026-12-14T12:31:08.347Z",
+      "fetchedAt": "2026-12-14T12:31:08.347Z"
+    },
+    {
+      "id": "global-usdcny",
+      "group": "global",
+      "label": "在岸人民币兑美元",
+      "unit": "",
+      "signal": 0,
+      "cadence": "daily",
+      "source": "新浪财经",
+      "sourceUrl": "https://finance.sina.com.cn/",
+      "freshness_threshold_hours": 72,
+      "value": 6.6922,
+      "change": 0.1392,
+      "note": "在岸人民币兑美元 6.6922。新浪财经公开行情，观察美元与资金环境，signal 恒0非买卖信号。",
+      "observedAt": "2026-12-14T12:31:08.347Z",
+      "fetchedAt": "2026-12-14T12:31:08.347Z"
     }
   ],
   "events": [
