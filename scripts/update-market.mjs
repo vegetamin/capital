@@ -4,10 +4,11 @@
  * 原则（严格遵守 Alice 市场数据契约）：
  *  - 只更新"能抓到且口径一致"的观测；抓不到就保留上一次权威值，绝不编造、绝不伪造时间。
  *  - 宏观月报（CPI/M2/社融/PMI）按月发布，不每天抓；保留发布日 observedAt，按 monthly cadence 自然判定。
- *  - 国债/PE 分位等一手源暂不可稳定抓取：保留权威快照，到期由前端按 cadence 自动标"已过期"。
+ *  - PE 分位一手源暂不可稳定抓取：保留权威快照，到期由前端按 cadence 自动标"已过期"。
+ *  - 国债收益率走中债（中国债券信息网）官方历史查询接口，按"中债国债收益率曲线"口径取 10 年期。
  *  - signal 恒 0（非买卖信号）；账本只写元数据，不写逐笔流水。
  *
- * 数据源：新浪财经公开行情（沪深300指数点位、黄金延期 Au(T+D)、在岸人民币汇率）。
+ * 数据源：中债国债收益率曲线（10年）、新浪财经公开行情（沪深300指数点位、黄金延期 Au(T+D)、在岸人民币汇率）。
  * 可选同步 Cloudflare KV：设置 CF_API_TOKEN / CF_ACCOUNT_ID / CF_KV_NAMESPACE 三个环境变量即可。
  */
 import { readFile, writeFile } from 'node:fs/promises';
@@ -38,11 +39,56 @@ async function fetchSina(code) {
   } finally { clearTimeout(timer); }
 }
 
+// 中债国债收益率曲线：中国债券信息网官方历史查询（akshare bond_china_yield 同源接口）
+// 返回 HTML 表格，含"曲线名称/日期/3月.../10年/30年"列；按"中债国债收益率曲线"过滤取 10 年。
+async function fetchChinaBondYield() {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const today = new Date();
+    const start = new Date(today.getTime() - 20 * 86400e3);
+    const fmt = d => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    const url = `https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery?startDate=${fmt(start)}&endDate=${fmt(today)}&gjqx=0&qxId=ycqx&locale=cn_ZH`;
+    const r = await fetch(url, { headers: { 'User-Agent': UA }, signal: ctl.signal });
+    if (!r.ok) throw new Error('中债 HTTP ' + r.status);
+    const html = (await r.text()).replace(/&nbsp;/g, '');
+    const tables = html.match(/<table[\s\S]*?<\/table>/g) || [];
+    let best = null;
+    for (const t of tables) {
+      const rows = t.match(/<tr[^>]*>[\s\S]*?<\/tr>/g) || [];
+      for (const row of rows) {
+        const cells = (row.match(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/g) || [])
+          .map(c => c.replace(/<[^>]+>/g, '').replace(/\s+/g, '').trim());
+        if (!cells.some(c => c === '中债国债收益率曲线')) continue;
+        const date = cells.find(c => /^\d{4}-\d{2}-\d{2}$/.test(c));
+        const di = cells.indexOf(date);
+        // 列: [曲线名称, 日期, 3月, 6月, 1年, 3年, 5年, 7年, 10年, 30年] -> 10年 = 日期索引 + 7
+        const value = num(cells[di + 7]);
+        if (!date || value === null || value <= 0) continue;
+        if (!best || date > best.date) best = { date, value };
+      }
+    }
+    if (!best) throw new Error('中债表格未找到国债10年数据');
+    return { value: best.value, observedAt: new Date(best.date + 'T00:00:00Z').toISOString(), date: best.date };
+  } finally { clearTimeout(timer); }
+}
+
 const num = v => { const n = Number(v); return Number.isFinite(n) ? n : null; };
 const inBeijing = d => new Date(d.getTime() + 8 * 3600e3).toISOString();
 
 // 各抓取器：返回 {id, value, change, note, observedAt} 或 null（抓不到就跳过）
 const FETCHERS = {
+  // 中国10年期国债收益率（daily）：中债官方曲线，observedAt 用数据发布日期而非抓取日
+  'bond-cn-10y-yield': async () => {
+    const got = await fetchChinaBondYield();
+    if (!got) return null;
+    return {
+      value: got.value,
+      change: null,
+      observedAt: got.observedAt,
+      note: `${got.date} 中债国债收益率曲线 10 年期 ${got.value.toFixed(4)}%（中国债券信息网官方历史查询，akshare 同源口径）。signal 恒0，非买卖信号。`
+    };
+  },
   // 沪深300指数点位（daily）：页面 equity 组原本只有 PE 分位，这里新增指数点位作为可日更事实
   'equity-hs300-index': async () => {
     const f = await fetchSina('s_sh000300');
@@ -137,7 +183,7 @@ async function main() {
   data.fetchedAt = fetchedAt;
   data.asOf = fetchedAt;
   data.updated_at = fetchedAt;
-  data.note = `自动更新快照：行情类（沪深300指数、黄金延期、汇率）每日抓取；宏观月报与估值分位保留权威发布值并按 cadence 到期判定。抓取失败项见 errors，绝不以旧值冒充当前。`;
+  data.note = `自动更新快照：行情类（沪深300指数、黄金延期、汇率、中债10年国债收益率）每日抓取；宏观月报与估值分位保留权威发布值并按 cadence 到期判定。抓取失败项见 errors，绝不以旧值冒充当前。`;
 
   // 按与前端 AliceMarket.assess 一致的口径重算 cards / coverage / freshness
   const staleOf = o => {
