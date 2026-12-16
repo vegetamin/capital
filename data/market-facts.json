@@ -1,11 +1,11 @@
 {
   "schema": "ALICE-MARKET-2",
   "version": "ALICE-MARKET-1",
-  "updated_at": "2026-12-15T19:53:37.996Z",
-  "asOf": "2026-12-15T19:53:37.996Z",
-  "fetchedAt": "2026-12-15T19:53:37.996Z",
+  "updated_at": "2026-12-16T11:57:39.202Z",
+  "asOf": "2026-12-16T11:57:39.202Z",
+  "fetchedAt": "2026-12-16T11:57:39.202Z",
   "coverage": 100,
-  "freshness": 100,
+  "freshness": 88,
   "note": "自动更新快照：行情类（沪深300指数、黄金延期、汇率、中债10年国债收益率）每日抓取；宏观月报与估值分位保留权威发布值并按 cadence 到期判定。抓取失败项见 errors，绝不以旧值冒充当前。",
   "cards": [
     {
@@ -41,7 +41,7 @@
       "label": "期货与商品",
       "covered": true,
       "observation_count": 3,
-      "freshness": 100
+      "freshness": 33
     },
     {
       "id": "events",
@@ -216,16 +216,16 @@
       "id": "bond-cn-10y-yield",
       "group": "bond",
       "label": "中国10年期国债收益率",
-      "value": 1.501,
+      "value": 1.5018,
       "unit": "%",
       "change": null,
       "signal": 0,
       "cadence": "daily",
-      "observedAt": "2026-12-15T00:00:00.000Z",
-      "fetchedAt": "2026-12-15T19:53:37.996Z",
+      "observedAt": "2026-12-16T00:00:00.000Z",
+      "fetchedAt": "2026-12-16T11:57:39.202Z",
       "source": "中国货币网 · SDDS 利率数据",
       "sourceUrl": "https://www.chinamoney.com.cn/chinese/sddsint",
-      "note": "2026-12-15 中债国债收益率曲线 10 年期 1.5010%（中国债券信息网官方历史查询，akshare 同源口径）。signal 恒0，非买卖信号。",
+      "note": "2026-12-16 中债国债收益率曲线 10 年期 1.5018%（中国债券信息网官方历史查询，akshare 同源口径）。signal 恒0，非买卖信号。",
       "freshness_threshold_hours": 72
     },
     {
@@ -286,11 +286,11 @@
       "source": "新浪财经",
       "sourceUrl": "https://finance.sina.com.cn/",
       "freshness_threshold_hours": 72,
-      "value": 3991.326,
-      "change": -0.17,
-      "note": "沪深300指数 3991.33 点，日涨跌 -0.17%。新浪财经公开行情，仅作市场事实，signal 恒0非买卖信号。",
-      "observedAt": "2026-12-15T19:53:37.996Z",
-      "fetchedAt": "2026-12-15T19:53:37.996Z"
+      "value": 3995.2034,
+      "change": 0.1,
+      "note": "沪深300指数 3995.20 点，日涨跌 0.10%。新浪财经公开行情，仅作市场事实，signal 恒0非买卖信号。",
+      "observedAt": "2026-12-16T11:57:39.202Z",
+      "fetchedAt": "2026-12-16T11:57:39.202Z"
     },
     {
       "id": "futures-gold-autd",
@@ -302,11 +302,11 @@
       "source": "新浪财经 · 上海黄金交易所",
       "sourceUrl": "https://finance.sina.com.cn/",
       "freshness_threshold_hours": 72,
-      "value": 801.59,
-      "change": 3,
-      "note": "上金所黄金延期 Au(T+D) 801.59 元/克，较前收盘 +3%。新浪财经公开行情，非 Au99.99 现货但同为上金所人民币黄金口径；signal 恒0非买卖信号。",
-      "observedAt": "2026-12-15T19:53:37.996Z",
-      "fetchedAt": "2026-12-15T19:53:37.996Z"
+      "value": 795.98,
+      "change": 8,
+      "note": "上金所黄金延期 Au(T+D) 795.98 元/克，较前收盘 +8%。新浪财经公开行情，非 Au99.99 现货但同为上金所人民币黄金口径；signal 恒0非买卖信号。",
+      "observedAt": "2026-12-16T11:57:39.202Z",
+      "fetchedAt": "2026-12-16T11:57:39.202Z"
     },
     {
       "id": "global-usdcny",
@@ -318,11 +318,11 @@
       "source": "新浪财经",
       "sourceUrl": "https://finance.sina.com.cn/",
       "freshness_threshold_hours": 72,
-      "value": 6.702,
-      "change": 0.006,
-      "note": "在岸人民币兑美元 6.7020。新浪财经公开行情，观察美元与资金环境，signal 恒0非买卖信号。",
-      "observedAt": "2026-12-15T19:53:37.996Z",
-      "fetchedAt": "2026-12-15T19:53:37.996Z"
+      "value": 6.7122,
+      "change": 0.1522,
+      "note": "在岸人民币兑美元 6.7122。新浪财经公开行情，观察美元与资金环境，signal 恒0非买卖信号。",
+      "observedAt": "2026-12-16T11:57:39.202Z",
+      "fetchedAt": "2026-12-16T11:57:39.202Z"
     }
   ],
   "events": [
