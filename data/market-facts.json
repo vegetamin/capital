@@ -1,9 +1,9 @@
 {
   "schema": "ALICE-MARKET-2",
   "version": "ALICE-MARKET-1",
-  "updated_at": "2026-12-16T11:57:39.202Z",
-  "asOf": "2026-12-16T11:57:39.202Z",
-  "fetchedAt": "2026-12-16T11:57:39.202Z",
+  "updated_at": "2026-12-17T06:44:17.211Z",
+  "asOf": "2026-12-17T06:44:17.211Z",
+  "fetchedAt": "2026-12-17T06:44:17.211Z",
   "coverage": 100,
   "freshness": 88,
   "note": "自动更新快照：行情类（沪深300指数、黄金延期、汇率、中债10年国债收益率）每日抓取；宏观月报与估值分位保留权威发布值并按 cadence 到期判定。抓取失败项见 errors，绝不以旧值冒充当前。",
@@ -286,11 +286,11 @@
       "source": "新浪财经",
       "sourceUrl": "https://finance.sina.com.cn/",
       "freshness_threshold_hours": 72,
-      "value": 3995.2034,
-      "change": 0.1,
-      "note": "沪深300指数 3995.20 点，日涨跌 0.10%。新浪财经公开行情，仅作市场事实，signal 恒0非买卖信号。",
-      "observedAt": "2026-12-16T11:57:39.202Z",
-      "fetchedAt": "2026-12-16T11:57:39.202Z"
+      "value": 3990.8566,
+      "change": -0.11,
+      "note": "沪深300指数 3990.86 点，日涨跌 -0.11%。新浪财经公开行情，仅作市场事实，signal 恒0非买卖信号。",
+      "observedAt": "2026-12-17T06:44:17.211Z",
+      "fetchedAt": "2026-12-17T06:44:17.211Z"
     },
     {
       "id": "futures-gold-autd",
@@ -302,11 +302,11 @@
       "source": "新浪财经 · 上海黄金交易所",
       "sourceUrl": "https://finance.sina.com.cn/",
       "freshness_threshold_hours": 72,
-      "value": 795.98,
-      "change": 8,
-      "note": "上金所黄金延期 Au(T+D) 795.98 元/克，较前收盘 +8%。新浪财经公开行情，非 Au99.99 现货但同为上金所人民币黄金口径；signal 恒0非买卖信号。",
-      "observedAt": "2026-12-16T11:57:39.202Z",
-      "fetchedAt": "2026-12-16T11:57:39.202Z"
+      "value": 795.54,
+      "change": 1,
+      "note": "上金所黄金延期 Au(T+D) 795.54 元/克，较前收盘 +1%。新浪财经公开行情，非 Au99.99 现货但同为上金所人民币黄金口径；signal 恒0非买卖信号。",
+      "observedAt": "2026-12-17T06:44:17.211Z",
+      "fetchedAt": "2026-12-17T06:44:17.211Z"
     },
     {
       "id": "global-usdcny",
@@ -318,11 +318,11 @@
       "source": "新浪财经",
       "sourceUrl": "https://finance.sina.com.cn/",
       "freshness_threshold_hours": 72,
-      "value": 6.7122,
-      "change": 0.1522,
-      "note": "在岸人民币兑美元 6.7122。新浪财经公开行情，观察美元与资金环境，signal 恒0非买卖信号。",
-      "observedAt": "2026-12-16T11:57:39.202Z",
-      "fetchedAt": "2026-12-16T11:57:39.202Z"
+      "value": 6.714,
+      "change": 0.0149,
+      "note": "在岸人民币兑美元 6.7140。新浪财经公开行情，观察美元与资金环境，signal 恒0非买卖信号。",
+      "observedAt": "2026-12-17T06:44:17.211Z",
+      "fetchedAt": "2026-12-17T06:44:17.211Z"
     }
   ],
   "events": [
@@ -359,5 +359,7 @@
       "note": "美东时间 14:00 公布决议与经济预测；当前目标区间 4.00%-4.25%，下次会议为 2027-01-27。"
     }
   ],
-  "errors": []
+  "errors": [
+    "bond-cn-10y-yield: fetch failed（保留上次权威值，不编造）"
+  ]
 }
